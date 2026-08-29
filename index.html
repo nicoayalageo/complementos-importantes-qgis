@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="50 complementos de QGIS seleccionados para geologia e hidrogeologia, verificados contra el repositorio oficial para QGIS 3.44.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Kit Geologico QGIS">
+<meta property="og:description" content="50 complementos de QGIS para geologia e hidrogeologia, con descargas, version y estado de mantencion de cada uno.">
+<meta property="og:type" content="website">
+<style>
+  html{color-scheme:light dark}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Kit Geológico QGIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  /* Neutrals biased cool blue-grey, toward the piezometric accent */
+  --ground:#EAEEF0;
+  --surface:#FDFEFE;
+  --surface-2:#F3F6F7;
+  --rule:#CBD6DA;
+  --rule-soft:#DEE6E9;
+  --ink:#141F27;
+  --ink-mid:#42545F;
+  --ink-soft:#6B7C86;
+
+  /* Accent: piezometric contour ink */
+  --accent:#0B6E7F;
+  --accent-ink:#08525F;
+  --accent-wash:#DCEBEE;
+
+  /* Legend hues — borrowed from geological map sheet conventions */
+  --c-hidro:#1E7A8C;
+  --c-estruct:#75468A;
+  --c-sondaje:#A0562B;
+  --c-terreno:#4A7434;
+  --c-interp:#2E5C8A;
+  --c-datos:#3B6E86;
+  --c-util:#6A6152;
+
+  /* Semantic state — separate from accent */
+  --ok:#2F6B3D;
+  --ok-wash:#DFEDE2;
+  --hold:#7A6420;
+  --hold-wash:#EFE9D4;
+  --old:#8A4A32;
+  --old-wash:#F0E1DB;
+
+  --maxw:1180px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E161B;
+    --surface:#151F26;
+    --surface-2:#1B272F;
+    --rule:#2C3C46;
+    --rule-soft:#243239;
+    --ink:#E6EDF0;
+    --ink-mid:#A9BAC3;
+    --ink-soft:#7F929C;
+
+    --accent:#4FBBD1;
+    --accent-ink:#7FD3E5;
+    --accent-wash:#12333C;
+
+    --c-hidro:#5CBACD;
+    --c-estruct:#B98FCB;
+    --c-sondaje:#D08F60;
+    --c-terreno:#8FBA71;
+    --c-interp:#7AA6D0;
+    --c-datos:#78AEC4;
+    --c-util:#B0A68F;
+
+    --ok:#7FC08D;
+    --ok-wash:#17301D;
+    --hold:#D0B764;
+    --hold-wash:#2E2814;
+    --old:#D69B7F;
+    --old-wash:#331E15;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E161B;
+  --surface:#151F26;
+  --surface-2:#1B272F;
+  --rule:#2C3C46;
+  --rule-soft:#243239;
+  --ink:#E6EDF0;
+  --ink-mid:#A9BAC3;
+  --ink-soft:#7F929C;
+
+  --accent:#4FBBD1;
+  --accent-ink:#7FD3E5;
+  --accent-wash:#12333C;
+
+  --c-hidro:#5CBACD;
+  --c-estruct:#B98FCB;
+  --c-sondaje:#D08F60;
+  --c-terreno:#8FBA71;
+  --c-interp:#7AA6D0;
+  --c-datos:#78AEC4;
+  --c-util:#B0A68F;
+
+  --ok:#7FC08D;
+  --ok-wash:#17301D;
+  --hold:#D0B764;
+  --hold-wash:#2E2814;
+  --old:#D69B7F;
+  --old-wash:#331E15;
+}
+
+*{box-sizing:border-box}
+
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- Masthead ---------- */
+.masthead{
+  border-bottom:2px solid var(--ink);
+  background:var(--surface);
+}
+.masthead .wrap{
+  padding-top:44px;
+  padding-bottom:28px;
+  display:grid;
+  gap:22px;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.eyebrow span.sep{color:var(--rule)}
+h1{
+  font-family:"Zilla Slab",Georgia,serif;
+  font-weight:600;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:0;
+  text-wrap:balance;
+}
+.standfirst{
+  font-size:17px;
+  line-height:1.6;
+  color:var(--ink-mid);
+  max-width:62ch;
+  margin:0;
+}
+.standfirst strong{color:var(--ink);font-weight:600}
+
+.facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0;
+  border-top:1px solid var(--rule);
+  padding-top:18px;
+}
+.fact{
+  padding-right:34px;
+  margin-right:34px;
+  border-right:1px solid var(--rule-soft);
+}
+.fact:last-child{border-right:0;margin-right:0;padding-right:0}
+.fact dt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 3px;
+}
+.fact dd{
+  margin:0;
+  font-family:"Zilla Slab",Georgia,serif;
+  font-size:22px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Layout ---------- */
+.layout{
+  display:grid;
+  grid-template-columns:238px minmax(0,1fr);
+  gap:52px;
+  align-items:start;
+  padding:40px 0 72px;
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:32px}
+  .rail{position:static !important}
+}
+
+/* ---------- Legend rail ---------- */
+.rail{position:sticky;top:24px;display:grid;gap:22px}
+.rail h2{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 10px;
+  font-weight:500;
+}
+.legend{display:grid;gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+.legend a{
+  display:grid;
+  grid-template-columns:13px 1fr auto;
+  gap:10px;
+  align-items:center;
+  background:var(--surface);
+  padding:9px 11px;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:13.5px;
+  transition:background .12s ease;
+}
+.legend a:hover,.legend a:focus-visible{background:var(--accent-wash);outline:none}
+.legend a:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.swatch{width:13px;height:13px;border:1px solid rgba(0,0,0,.28)}
+:root[data-theme="dark"] .swatch{border-color:rgba(255,255,255,.3)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .swatch{border-color:rgba(255,255,255,.3)}}
+.legend .n{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Controls ---------- */
+.controls{display:grid;gap:10px}
+.search{
+  width:100%;
+  padding:9px 11px;
+  font:400 13.5px/1.3 "IBM Plex Sans",sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:0;
+}
+.search::placeholder{color:var(--ink-soft)}
+.search:focus-visible{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.toggle{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--ink-mid);cursor:pointer;
+  padding:2px;
+}
+.toggle input{accent-color:var(--accent);width:15px;height:15px;margin:0}
+.toggle input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count-note{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;color:var(--ink-soft);
+}
+
+/* ---------- Start-here block ---------- */
+.starter{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--accent);
+  padding:24px 26px 26px;
+  margin-bottom:44px;
+}
+.starter h2{
+  font-family:"Zilla Slab",Georgia,serif;
+  font-size:23px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;
+}
+.starter p.lead{margin:0 0 18px;color:var(--ink-mid);font-size:14.5px;max-width:60ch}
+.starter ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;gap:1px;background:var(--rule-soft);
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+}
+.starter li{
+  background:var(--surface);
+  padding:11px 0 11px 2px;
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr);
+  gap:6px;
+  align-items:baseline;
+}
+.starter li .rank{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums;
+}
+.starter li b{font-family:"Zilla Slab",Georgia,serif;font-size:16px;font-weight:600}
+.starter li span.why{display:block;color:var(--ink-mid);font-size:13.5px;margin-top:1px}
+
+/* ---------- Sections ---------- */
+section.cat{margin-bottom:46px;scroll-margin-top:20px}
+.cat-head{
+  display:flex;align-items:baseline;gap:12px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:7px;margin-bottom:2px;
+}
+.cat-head .swatch{align-self:center;width:14px;height:14px;flex:none}
+.cat-head h2{
+  font-family:"Zilla Slab",Georgia,serif;
+  font-size:25px;font-weight:600;margin:0;letter-spacing:-.012em;
+}
+.cat-head .tally{
+  margin-left:auto;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;color:var(--ink-soft);letter-spacing:.06em;
+}
+.cat-note{
+  font-size:13.5px;color:var(--ink-mid);margin:10px 0 14px;max-width:66ch;
+}
+
+/* ---------- Plugin rows ---------- */
+.rows{display:grid}
+.row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 232px;
+  gap:20px;
+  padding:15px 0;
+  border-bottom:1px solid var(--rule-soft);
+  align-items:start;
+}
+@media (max-width:720px){
+  .row{grid-template-columns:minmax(0,1fr);gap:9px}
+  .meta{justify-content:flex-start !important}
+}
+.row .title-line{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.row a.name{
+  font-family:"Zilla Slab",Georgia,serif;
+  font-size:17.5px;font-weight:600;
+  color:var(--ink);text-decoration:none;
+  text-decoration-color:var(--rule);
+  border-bottom:1.5px solid var(--rule);
+  transition:color .12s ease,border-color .12s ease;
+}
+.row a.name:hover,.row a.name:focus-visible{color:var(--accent-ink);border-color:var(--accent);outline:none}
+.row a.name:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-color:transparent}
+.row p.desc{margin:5px 0 0;color:var(--ink-mid);font-size:14px;max-width:70ch}
+.row p.desc em{color:var(--ink);font-style:normal;font-weight:500}
+
+.chip{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  padding:2.5px 7px;white-space:nowrap;font-weight:500;
+}
+.chip.ok{background:var(--ok-wash);color:var(--ok)}
+.chip.hold{background:var(--hold-wash);color:var(--hold)}
+.chip.old{background:var(--old-wash);color:var(--old)}
+.chip.flag{background:var(--accent-wash);color:var(--accent-ink)}
+.chip.have{background:var(--ink);color:var(--surface)}
+
+.meta{
+  display:flex;gap:16px;justify-content:flex-end;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;
+  padding-top:4px;
+}
+.meta div{display:grid;gap:1px;text-align:right}
+@media (max-width:720px){.meta div{text-align:left}}
+.meta .k{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.7}
+.meta .v{color:var(--ink-mid)}
+
+/* ---------- Closing notes ---------- */
+.notes{
+  border-top:2px solid var(--ink);
+  padding:30px 0 64px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:34px;
+}
+.note h3{
+  font-family:"Zilla Slab",Georgia,serif;
+  font-size:18px;font-weight:600;margin:0 0 7px;
+}
+.note p{margin:0 0 9px;font-size:14px;color:var(--ink-mid);max-width:56ch}
+.note p:last-child{margin-bottom:0}
+.note code{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:12.5px;background:var(--surface-2);
+  border:1px solid var(--rule-soft);padding:1px 5px;
+  color:var(--ink);
+}
+.note a{color:var(--accent-ink);text-decoration-color:var(--rule)}
+.note a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.empty{
+  padding:26px 0;color:var(--ink-soft);font-size:14px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span>Catálogo verificado</span><span class="sep">/</span>
+      <span>QGIS 3.44.13 · macOS arm64</span><span class="sep">/</span>
+      <span>29 agosto 2026</span>
+    </div>
+    <h1>Kit Geológico QGIS</h1>
+    <p class="standfirst">
+      Cincuenta complementos filtrados a mano desde los <strong>3.877 compatibles</strong> con tu
+      versión de QGIS, consultados directamente en el repositorio oficial. Cada uno trae
+      descargas reales, versión y fecha de última actualización — porque en QGIS el problema
+      no es encontrar un plugin, sino saber cuál sigue vivo.
+    </p>
+    <dl class="facts">
+      <div class="fact"><dt>Compatibles con 3.44</dt><dd>3.877</dd></div>
+      <div class="fact"><dt>Seleccionados</dt><dd>50</dd></div>
+      <div class="fact"><dt>Activos (&lt;12 meses)</dt><dd>36</dd></div>
+      <div class="fact"><dt>Ya instalados</dt><dd>1</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+
+    <aside class="rail">
+      <div>
+        <h2>Leyenda</h2>
+        <nav class="legend">
+          <a href="#hidro"><span class="swatch" style="background:var(--c-hidro)"></span><span>Hidrogeología</span><span class="n">10</span></a>
+          <a href="#estruct"><span class="swatch" style="background:var(--c-estruct)"></span><span>Estructural</span><span class="n">7</span></a>
+          <a href="#sondaje"><span class="swatch" style="background:var(--c-sondaje)"></span><span>Sondajes</span><span class="n">6</span></a>
+          <a href="#terreno"><span class="swatch" style="background:var(--c-terreno)"></span><span>Terreno / DEM</span><span class="n">11</span></a>
+          <a href="#interp"><span class="swatch" style="background:var(--c-interp)"></span><span>Interpolación</span><span class="n">2</span></a>
+          <a href="#datos"><span class="swatch" style="background:var(--c-datos)"></span><span>Datos</span><span class="n">5</span></a>
+          <a href="#util"><span class="swatch" style="background:var(--c-util)"></span><span>Utilidades</span><span class="n">9</span></a>
+        </nav>
+      </div>
+
+      <div class="controls">
+        <h2>Filtrar</h2>
+        <input id="q" class="search" type="search" placeholder="Buscar por nombre o tema…" aria-label="Buscar complemento">
+        <label class="toggle">
+          <input type="checkbox" id="onlyActive">
+          <span>Solo mantenidos al día</span>
+        </label>
+        <p class="count-note" id="count" aria-live="polite">50 de 50 visibles</p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="starter">
+        <h2>Si instalas solo seis</h2>
+        <p class="lead">Ordenados por cuánto cambian tu día a día, no por popularidad. Ya tienes Whitebox Workflows corriendo, que cubre terreno e hidrología base.</p>
+        <ol>
+          <li><span class="rank">01</span><span><b>Midvatten</b><span class="why">Es la pieza que le falta a QGIS para hidrogeología: base de datos de pozos, niveles, estratigrafía y diagramas Piper, todo dentro del proyecto.</span></span></li>
+          <li><span class="rank">02</span><span><b>qgSurf</b><span class="why">Rumbo y manteo desde el DEM, e intersección de planos geológicos con la topografía. Insustituible en mapeo estructural.</span></span></li>
+          <li><span class="rank">03</span><span><b>Relief Visualization Toolbox</b><span class="why">Sky-view factor y apertura positiva revelan lineamientos y estructuras que un hillshade normal simplemente no muestra.</span></span></li>
+          <li><span class="rank">04</span><span><b>OpenTopography DEM Downloader</b><span class="why">SRTM, ALOS, Copernicus y NASADEM recortados a tu área, sin salir de QGIS ni registrarte en cinco portales.</span></span></li>
+          <li><span class="rank">05</span><span><b>Geoscience</b><span class="why">Desurvey de sondajes, secciones y grillado. Si trabajas con datos de perforación, te ahorra el viaje a software de minería.</span></span></li>
+          <li><span class="rank">06</span><span><b>Data Plotly</b><span class="why">Gráficos ligados a la selección del mapa. Un scatter o un box plot que se filtra al hacer clic en un polígono vale por media planilla.</span></span></li>
+        </ol>
+      </div>
+
+      <!-- ================= HIDROGEOLOGÍA ================= -->
+      <section class="cat" id="hidro" data-cat="hidro">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-hidro)"></span>
+          <h2>Hidrogeología</h2>
+          <span class="tally">10 complementos</span>
+        </div>
+        <p class="cat-note">El área peor cubierta por QGIS de fábrica. Midvatten es el ancla; el resto son piezas específicas que conviene sumar según el trabajo.</p>
+        <div class="rows">
+
+          <article class="row" data-k="midvatten pozos niveles estratigrafia piper sqlite base de datos monitoreo" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/midvatten/" target="_blank" rel="noopener">Midvatten</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc">Convierte QGIS en la interfaz de una base de datos hidrogeológica en SQLite: sondajes, niveles de agua, estratigrafía, series de tiempo y <em>diagramas Piper</em>. Es lo más cercano a un sistema de gestión de datos de pozos gratuito.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">54.895</span></div>
+              <div><span class="k">Versión</span><span class="v">1.8.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-02</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="ez piezo piezometria kriging isopiezas contornos csv pozos" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/ez_piezo/" target="_blank" rel="noopener">EZ Piezo</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Genera mapas piezométricos —curvas de isopiezas por kriging ordinario— directamente desde un CSV de pozos. Hace en tres clics lo que normalmente cuesta media tarde de interpolación manual.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">465</span></div>
+              <div><span class="k">Versión</span><span class="v">1.4.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="qgis-tim timml ttim elementos analiticos flujo multicapa modelacion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qgistim/" target="_blank" rel="noopener">Qgis-Tim</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Modelación de flujo subterráneo multicapa por elementos analíticos (TimML / TTim), sin construir malla. Ideal para evaluaciones rápidas antes de comprometerse con un MODFLOW completo.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">3.718</span></div>
+              <div><span class="k">Versión</span><span class="v">0.7.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="imod modflow visualizacion 4d ugrid netcdf series de tiempo cortes" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/imodqgis/" target="_blank" rel="noopener">iMOD</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Visualización 4D para modeladores de agua subterránea: cortes verticales, series de tiempo y mallas UGRID de salidas MODFLOW. Es el visor que le falta a tu flujo de modelación.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">12.785</span></div>
+              <div><span class="k">Versión</span><span class="v">0.5.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-10</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="thyrsis transporte contaminantes zona no saturada saturada simulacion malla" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/thyrsis/" target="_blank" rel="noopener">THYRSIS</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Simula flujo y transporte de contaminantes químicos y radiológicos en zona saturada y no saturada. Desarrollado por el IRSN francés; pesado, pero serio.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">5.980</span></div>
+              <div><span class="k">Versión</span><span class="v">2.3.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-02</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="geaqua capture zones zona de captura tiempo de transito pozo bombeo proteccion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/GEAQUA_Capture_Zones/" target="_blank" rel="noopener">GEAQUA Capture Zones</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip hold">Experimental</span>
+              </div>
+              <p class="desc">Delimitación analítica de zonas de captura y tiempo de tránsito para un pozo de bombeo. Muy nuevo y poco usado, pero resuelve exactamente el problema de áreas de protección de captación.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">138</span></div>
+              <div><span class="k">Versión</span><span class="v">0.41</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="paprika karst vulnerabilidad acuifero carbonatado" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/Paprika/" target="_blank" rel="noopener">PaPRIKa Toolbox</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Cartografía de vulnerabilidad de acuíferos kársticos por el método PaPRIKa. Nicho, pero es la implementación de referencia si trabajas en carbonatos.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">4.816</span></div>
+              <div><span class="k">Versión</span><span class="v">2.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2024-01</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="climaplots clima nasa power era5 precipitacion recarga mann-kendall pettitt tendencias" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/climaplots/" target="_blank" rel="noopener">ClimaPlots</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Descarga 40+ años de datos climáticos diarios (NASA POWER u Open-Meteo/ERA5) para cualquier punto y arma gráficos con tests de <em>Mann-Kendall y Pettitt</em>. Atajo directo para estimaciones de recarga y análisis de tendencias.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">6.835</span></div>
+              <div><span class="k">Versión</span><span class="v">9.5</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="qgeologis well logs columnas de pozo graficos registros" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/QGeoloGIS/" target="_blank" rel="noopener">QGeoloGIS</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Visualización de <em>well logs</em> junto al mapa. Sin cambios desde 2021 — pruébalo, pero si falla en 3.44 usa OpenLog en su lugar.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">21.092</span></div>
+              <div><span class="k">Versión</span><span class="v">1.9.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2021-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="groundwater vulnerability gla vulnerabilidad acuifero mapeo" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/GroundwaterVulnerability/" target="_blank" rel="noopener">Groundwater Vulnerability</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Vulnerabilidad de acuíferos por el método GLA alemán. Siete años sin tocar; útil como referencia metodológica más que como herramienta de producción.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">16.752</span></div>
+              <div><span class="k">Versión</span><span class="v">2.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2019-06</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= ESTRUCTURAL ================= -->
+      <section class="cat" id="estruct" data-cat="estruct">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-estruct)"></span>
+          <h2>Geología estructural y mapeo</h2>
+          <span class="tally">7 complementos</span>
+        </div>
+        <p class="cat-note">Aquí QGIS está mejor servido de lo que la gente cree: qgSurf y qProf juntos cubren casi todo el trabajo de actitudes, trazas y secciones.</p>
+        <div class="rows">
+
+          <article class="row" data-k="qgsurf planos geologicos rumbo manteo dip strike interseccion dem estructural" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qgSurf/" target="_blank" rel="noopener">qgSurf</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc">Intersecta planos geológicos con el DEM y calcula <em>rumbo y manteo</em> a partir de puntos sobre la topografía. La herramienta que convierte un contacto dibujado en un plano con orientación real.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">82.131</span></div>
+              <div><span class="k">Versión</span><span class="v">4.0.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-01</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="qprof perfiles topograficos secciones dem gpx actitudes trazas geologicas eje de pliegue" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qProf/" target="_blank" rel="noopener">qProf</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Perfiles topográficos desde DEM o GPX con <em>proyección de actitudes estructurales y trazas geológicas</em> sobre el perfil. La versión estable es de 2022, pero hay una 0.5.2 experimental actualizada en 2026.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">209.905</span></div>
+              <div><span class="k">Versión</span><span class="v">0.5.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2022-11</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="beepen dibujo mano alzada terreno campo mapeo anotacion croquis" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/beePen/" target="_blank" rel="noopener">beePen</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Dibujo a mano alzada sobre el mapa. Suena trivial hasta que estás en terreno con un tablet queriendo bosquejar un contacto sin pelear con la digitalización vértice por vértice.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">51.301</span></div>
+              <div><span class="k">Versión</span><span class="v">0.2.6</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="geology tools microzonificacion sismica coleccion utilidades hidrogeologia" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/Geology_tools/" target="_blank" rel="noopener">Geology tools</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Colección de utilidades para flujos de geología, hidrogeología y microzonificación sísmica. Un saco mixto, pero mantenido y con cosas que ahorran pasos repetitivos.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">5.492</span></div>
+              <div><span class="k">Versión</span><span class="v">2.0.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-04</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="line direction histogram roseta lineamientos orientacion estadistica direccional" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/LineDirectionHistogram/" target="_blank" rel="noopener">Line direction histogram</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Diagramas de roseta a partir de la orientación de líneas. Directo al grano para analizar lineamientos, fracturas o drenajes.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">55.399</span></div>
+              <div><span class="k">Versión</span><span class="v">3.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-02</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="networkgt fracturas redes topologia geometria permeabilidad" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/network_gt/" target="_blank" rel="noopener">NetworkGT</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Análisis geométrico y topológico de <em>redes de fracturas</em>, con estimación de permeabilidad asociada. Puente directo entre estructural e hidrogeología de medios fracturados — vale la pena aunque esté congelado en 2020.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">23.357</span></div>
+              <div><span class="k">Versión</span><span class="v">1.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2020-11</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="stereonet estereograma proyeccion estereografica estructura polos" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qgis-stereonet/" target="_blank" rel="noopener">Stereonet</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Estereogramas geológicos desde la tabla de atributos. De 2018 y muy básico; si necesita más, mpl-stereonet en la consola de Python te dará mejor control.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">19.491</span></div>
+              <div><span class="k">Versión</span><span class="v">0.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2018-05</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= SONDAJES ================= -->
+      <section class="cat" id="sondaje" data-cat="sondaje">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-sondaje)"></span>
+          <h2>Sondajes, exploración y geofísica</h2>
+          <span class="tally">6 complementos</span>
+        </div>
+        <p class="cat-note">Si tus datos vienen de perforación, esta sección te ahorra licencias de software minero para tareas de visualización e interpretación.</p>
+        <div class="rows">
+
+          <article class="row" data-k="geoscience desurvey sondajes drillhole exploracion grillado secciones geofisica mineria" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/geoscience/" target="_blank" rel="noopener">Geoscience</a>
+                <span class="chip hold">Estable</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc"><em>Desurvey</em> de sondajes desde collar y survey, generación de secciones, grillado y utilidades de exploración. El estándar de facto en QGIS para trabajo con perforaciones.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">123.244</span></div>
+              <div><span class="k">Versión</span><span class="v">1.17</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-04</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="openlog sondajes 3d secciones striplog visualizacion drillhole mineria log" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/openlog/" target="_blank" rel="noopener">OpenLog</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Visualización de sondajes en 3D, secciones transversales y vistas de log/striplog, optimizado para volúmenes grandes. Es el reemplazo moderno y mantenido de QGeoloGIS.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">19.192</span></div>
+              <div><span class="k">Versión</span><span class="v">1.9.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="sec interp secciones interpretacion geologica extraccion datos drillhole exploracion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/sec_interp/" target="_blank" rel="noopener">Sec Interp</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Extrae datos a lo largo de secciones definidas para interpretación geológica. Complemento natural de Geoscience cuando pasas del dato crudo al dibujo interpretado.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">3.743</span></div>
+              <div><span class="k">Versión</span><span class="v">3.6.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="sgtool campos potenciales magnetometria gravimetria filtros derivadas geofisica" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/sgtool/" target="_blank" rel="noopener">SGTool</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Procesamiento de campos potenciales: filtros, derivadas y realces para <em>magnetometría y gravimetría</em>. Lleva a QGIS operaciones que normalmente exigen Oasis montaj.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">11.734</span></div>
+              <div><span class="k">Versión</span><span class="v">0.3.6</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="geochemistry plotting tools geoquimica diagramas graficos" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/geochem_plots/" target="_blank" rel="noopener">Geochemistry Plotting Tools</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip hold">Temprano</span>
+              </div>
+              <p class="desc">Diagramas geoquímicos ligados a capas del proyecto. Versión 0.0.4 — muy verde, pero es lo único en el repositorio que apunta a este nicho.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">1.856</span></div>
+              <div><span class="k">Versión</span><span class="v">0.0.4</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="geocore columnas sondaje perfil representacion grafica calicatas pedologia" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/geoCore/" target="_blank" rel="noopener">geoCore</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Representación gráfica de columnas de sondaje y calicatas. Simple y directo, aunque sin mantención desde 2021.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">11.281</span></div>
+              <div><span class="k">Versión</span><span class="v">0.8.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2021-08</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= TERRENO ================= -->
+      <section class="cat" id="terreno" data-cat="terreno">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-terreno)"></span>
+          <h2>Terreno, DEM e hidrología superficial</h2>
+          <span class="tally">11 complementos</span>
+        </div>
+        <p class="cat-note">Whitebox Workflows ya te cubre el grueso del análisis. Lo de abajo aporta lo que no trae: conseguir el DEM, verlo bien y perfilarlo.</p>
+        <div class="rows">
+
+          <article class="row" data-k="whitebox workflows terreno hidrologia lidar raster 700 herramientas instalado" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/whitebox_workflows_for_qgis/" target="_blank" rel="noopener">Whitebox Workflows</a>
+                <span class="chip have">Ya lo tienes</span>
+              </div>
+              <p class="desc">700+ herramientas de terreno, hidrología, vectores y LiDAR. Recién dejamos su backend funcionando — parte por aquí antes de instalar cualquier otra cosa de esta sección.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">52.076</span></div>
+              <div><span class="k">Versión</span><span class="v">2.1.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="opentopography dem descarga srtm alos copernicus nasadem elevacion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/OpenTopography-DEM-Downloader/" target="_blank" rel="noopener">OpenTopography DEM Downloader</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc">Descarga DEMs globales (SRTM, ALOS World 3D, Copernicus, NASADEM) recortados a tu extensión. El camino más corto entre "necesito topografía" y tener el ráster cargado.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">474.698</span></div>
+              <div><span class="k">Versión</span><span class="v">4.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="relief visualization toolbox rvt sky-view factor apertura hillshade lineamientos estructuras realce" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/rvt-qgis/" target="_blank" rel="noopener">Relief Visualization Toolbox</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc"><em>Sky-view factor</em>, apertura positiva y negativa, sombreado multidireccional y modelo de relieve local. Estas visualizaciones muestran lineamientos, escarpes y deslizamientos que un hillshade convencional oculta según el azimut.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">117.106</span></div>
+              <div><span class="k">Versión</span><span class="v">1.0.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="profile tool perfil terreno interactivo raster grafico transecto" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/profiletool/" target="_blank" rel="noopener">Profile tool</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Perfiles de terreno interactivos dibujando una línea sobre el mapa, con exportación a CSV. 1,7 millones de descargas por una razón: es simple y nunca falla.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">1.708.965</span></div>
+              <div><span class="k">Versión</span><span class="v">4.3.4</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-03</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="arcgeek calculator coordenadas cuencas watershed inundacion conversion dms utm" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/ArcGeekCalculator/" target="_blank" rel="noopener">ArcGeek Calculator</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Cálculo y conversión de coordenadas, análisis de cuencas, uso de suelo y simulación de inundación. Hecho por y para hispanohablantes, con documentación en español.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">183.245</span></div>
+              <div><span class="k">Versión</span><span class="v">4.1.9</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="crayfish mesh malla resultados modelo flujo hidrodinamico animacion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/crayfish/" target="_blank" rel="noopener">Crayfish</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Herramientas para capas de malla: exportar contornos, animaciones y series temporales de resultados de modelos hidrodinámicos. Emparéjalo con iMOD si trabajas con salidas de modelación.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">204.749</span></div>
+              <div><span class="k">Versión</span><span class="v">4.0.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-11</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="pcraster tools algebra de mapas flujo cuencas geomorfologia routing raster" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/pcraster_tools/" target="_blank" rel="noopener">PCRaster Tools</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Álgebra de mapas, direcciones de flujo y delineación de cuencas con el motor PCRaster. Alternativa con otra filosofía a lo que ofrece Whitebox.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">101.317</span></div>
+              <div><span class="k">Versión</span><span class="v">0.4.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="terrain shading sombras oclusion ambiental sky-view factor hillshade" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/TerrainShading/" target="_blank" rel="noopener">Terrain Shading</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Algoritmos de sombreado para análisis y visualización de terreno, incluida oclusión ambiental. Más liviano que RVT si solo quieres un buen sombreado.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">86.462</span></div>
+              <div><span class="k">Versión</span><span class="v">0.9.99</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="lastools lidar nube de puntos las laz dtm dsm procesamiento" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/LAStools/" target="_blank" rel="noopener">LAStools</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip hold">Requiere binarios</span>
+              </div>
+              <p class="desc">Procesamiento de nubes de puntos LAS/LAZ: clasificación, generación de DTM/DSM y curvas de nivel. Ojo: el plugin es solo la interfaz, los ejecutables se instalan aparte y varios son de pago.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">551.186</span></div>
+              <div><span class="k">Versión</span><span class="v">2.4.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="srtm downloader descarga tiles nasa elevacion dem" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/SRTM-Downloader/" target="_blank" rel="noopener">SRTM-Downloader</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Descarga tiles SRTM directo desde los servidores de NASA. Redundante con OpenTopography, pero útil cuando ese servicio está caído o con cuota agotada.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">710.920</span></div>
+              <div><span class="k">Versión</span><span class="v">3.3.4</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-07</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="easydem google earth engine dem srtm copernicus descarga recorte" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qgis-EasyDEM-plugin/" target="_blank" rel="noopener">EasyDEM</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">DEMs vía Google Earth Engine, recortados al área de interés. Requiere cuenta de GEE, pero da acceso a colecciones que los otros dos no tienen.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">34.876</span></div>
+              <div><span class="k">Versión</span><span class="v">9.5</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= INTERPOLACIÓN ================= -->
+      <section class="cat" id="interp" data-cat="interp">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-interp)"></span>
+          <h2>Interpolación y geoestadística</h2>
+          <span class="tally">2 complementos</span>
+        </div>
+        <p class="cat-note">QGIS trae IDW y TIN básicos. Para kriging con variograma de verdad necesitas uno de estos dos.</p>
+        <div class="rows">
+
+          <article class="row" data-k="isoliner kriging gslib kb2d isolineas contornos variograma grid interpolacion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/grid_isolines/" target="_blank" rel="noopener">Isoliner</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Kriging 2D usando el motor <em>GSLIB KB2D</em> y generación de isolíneas y polígonos de contorno. Actualizado hace dos días; interfaz en ruso e inglés, pero el resultado es geoestadística seria.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">4.404</span></div>
+              <div><span class="k">Versión</span><span class="v">5.9.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="smart-map kriging ordinario machine learning svm interpolacion zonas de manejo" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/Smart_Map/" target="_blank" rel="noopener">Smart-Map</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Kriging ordinario y Support Vector Machine para interpolación, con generación de zonas homogéneas. Nació en agricultura de precisión, pero funciona igual con cualquier variable puntual.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">165.989</span></div>
+              <div><span class="k">Versión</span><span class="v">1.5.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= DATOS ================= -->
+      <section class="cat" id="datos" data-cat="datos">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-datos)"></span>
+          <h2>Datos base y teledetección</h2>
+          <span class="tally">5 complementos</span>
+        </div>
+        <p class="cat-note">Cómo traer imágenes, cartografía base y datos externos al proyecto sin pasar por el navegador.</p>
+        <div class="rows">
+
+          <article class="row" data-k="quickmapservices basemap mapa base satelital osm google catalogo qms" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/quick_map_services/" target="_blank" rel="noopener">QuickMapServices</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Mapas base e imágenes satelitales en un clic desde el catálogo abierto QMS. El complemento más instalado de QGIS, y también la vía más rápida para sumar servicios WMS chilenos.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">12.176.627</span></div>
+              <div><span class="k">Versión</span><span class="v">1.4.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="google earth engine gee imagenes satelitales series temporales landsat sentinel" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/ee_plugin/" target="_blank" rel="noopener">Google Earth Engine</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Integra el catálogo completo de GEE en QGIS: décadas de Landsat y Sentinel procesadas en la nube, sin descargar un solo píxel. Cuenta gratuita para uso académico.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">1.054.592</span></div>
+              <div><span class="k">Versión</span><span class="v">0.3.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-08</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="semi automatic classification scp clasificacion supervisada teledeteccion landsat sentinel indices" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/SemiAutomaticClassificationPlugin/" target="_blank" rel="noopener">Semi-Automatic Classification Plugin</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Descarga, preprocesa y clasifica imágenes satelitales. Para mapeo litológico con índices espectrales o seguimiento de cobertura, es la caja de herramientas completa.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">2.641.379</span></div>
+              <div><span class="k">Versión</span><span class="v">8.5.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2024-11</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="qquake sismologia terremotos fdsn catalogos macrosismicos estaciones" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/qquake/" target="_blank" rel="noopener">QQuake</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Descarga catálogos sísmicos y datos de estaciones desde servicios FDSN. En Chile eso vuelve trivial cruzar sismicidad con estructuras o con tu área de estudio.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">15.151</span></div>
+              <div><span class="k">Versión</span><span class="v">1.9</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="quickosm openstreetmap overpass descarga datos caminos rios" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/QuickOSM/" target="_blank" rel="noopener">QuickOSM</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Consultas a OpenStreetMap vía Overpass desde QGIS. Para caminos de acceso, hidrografía o infraestructura en zonas donde la cartografía oficial es pobre.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">3.245.196</span></div>
+              <div><span class="k">Versión</span><span class="v">2.5.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= UTILIDADES ================= -->
+      <section class="cat" id="util" data-cat="util">
+        <div class="cat-head">
+          <span class="swatch" style="background:var(--c-util)"></span>
+          <h2>Utilidades del día a día</h2>
+          <span class="tally">9 complementos</span>
+        </div>
+        <p class="cat-note">No son de geología, pero son los que más veces al día vas a usar.</p>
+        <div class="rows">
+
+          <article class="row" data-k="data plotly graficos d3 scatter box plot histograma ligado seleccion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/DataPlotly/" target="_blank" rel="noopener">Data Plotly</a>
+                <span class="chip ok">Activo</span>
+                <span class="chip flag">Base del área</span>
+              </div>
+              <p class="desc">Gráficos interactivos (scatter, box, histograma, ternarios) <em>ligados a la selección del mapa</em>. Haces clic en un polígono y el gráfico se filtra solo.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">438.060</span></div>
+              <div><span class="k">Versión</span><span class="v">4.5.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="value tool valores raster pixel bajo cursor tabla grafico mesh" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/valuetool/" target="_blank" rel="noopener">Value Tool</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Muestra los valores de todas las capas ráster (y de malla) bajo el cursor, en tabla o gráfico. Imprescindible cuando tienes ocho rásters apilados y necesitas comparar.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">374.633</span></div>
+              <div><span class="k">Versión</span><span class="v">3.1.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-09</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="lat lon tools coordenadas utm mgrs geohash zoom capturar conversion" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/latlontools/" target="_blank" rel="noopener">Lat Lon Tools</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Capturar y hacer zoom a coordenadas en decimal, DMS, UTM, MGRS, WKT o Geohash. Resuelve para siempre el problema de "tengo estas coordenadas en un correo".</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">1.834.138</span></div>
+              <div><span class="k">Versión</span><span class="v">3.7.6</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-06</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="qgis2threejs 3d visualizacion terreno web export three.js modelo" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/Qgis2threejs/" target="_blank" rel="noopener">Qgis2threejs</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Visualización 3D del terreno con exportación web y a glTF. La forma más rápida de mostrarle a alguien un modelo geológico sobre topografía real sin instalar nada.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">1.483.080</span></div>
+              <div><span class="k">Versión</span><span class="v">2.10.2</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-05</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="freehand raster georeferencer georreferenciar mapas escaneados rapido arrastrar" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/FreehandRasterGeoreferencer/" target="_blank" rel="noopener">Freehand raster georeferencer</a>
+                <span class="chip old">Sin actualizar</span>
+              </div>
+              <p class="desc">Georreferencia un ráster arrastrándolo, rotándolo y escalándolo a mano. Para encajar rápido un mapa geológico escaneado o una figura de paper, es diez veces más rápido que el georreferenciador oficial.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">683.678</span></div>
+              <div><span class="k">Versión</span><span class="v">0.8.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2021-02</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="shape tools geodesico circulos elipses buffer bearing formas" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/shapetools/" target="_blank" rel="noopener">Shape Tools</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Formas geodésicas: círculos, elipses, cuñas, líneas de rumbo y buffers correctos sobre el elipsoide. Útil para radios de influencia y áreas de protección.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">691.824</span></div>
+              <div><span class="k">Versión</span><span class="v">3.5.3</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-03</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="mapswipe tool comparar capas cortina swipe antes despues" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/mapswipetool_plugin/" target="_blank" rel="noopener">MapSwipe Tool</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Cortina deslizante para comparar dos capas. Comparar imágenes de distintas fechas o un DEM contra su versión filtrada se vuelve inmediato.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">233.345</span></div>
+              <div><span class="k">Versión</span><span class="v">1.4</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2025-12</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="memory layer saver capas temporales memoria persistentes guardar scratch" data-active="1">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/MemoryLayerSaver/" target="_blank" rel="noopener">Memory Layer Saver</a>
+                <span class="chip ok">Activo</span>
+              </div>
+              <p class="desc">Hace persistentes las capas temporales al guardar el proyecto. Un seguro barato contra perder media hora de trabajo en capas scratch.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">145.331</span></div>
+              <div><span class="k">Versión</span><span class="v">6.0.1</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2026-03</span></div>
+            </div>
+          </article>
+
+          <article class="row" data-k="serval edicion pixeles raster manual celdas nodata corregir" data-active="0">
+            <div>
+              <div class="title-line">
+                <a class="name" href="https://plugins.qgis.org/plugins/Serval/" target="_blank" rel="noopener">Serval</a>
+                <span class="chip hold">Estable</span>
+              </div>
+              <p class="desc">Edición de píxeles ráster a mano: corregir valores anómalos, rellenar NoData, parchar un DEM. Lo único que hace bien esa tarea en QGIS.</p>
+            </div>
+            <div class="meta">
+              <div><span class="k">Descargas</span><span class="v">81.135</span></div>
+              <div><span class="k">Versión</span><span class="v">3.32.0</span></div>
+              <div><span class="k">Actualizado</span><span class="v">2023-10</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <p class="empty" id="empty" hidden>Ningún complemento coincide con ese filtro.</p>
+
+    </main>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>Cómo instalarlos</h3>
+      <p>Menú <code>Complementos → Administrar e instalar complementos</code>, pestaña <em>Todos</em>, y buscas por nombre. Para los marcados como experimentales tienes que activar primero <code>Configuración → Mostrar complementos experimentales</code>.</p>
+      <p>Cada nombre de esta lista enlaza a su ficha oficial en plugins.qgis.org, donde está el código fuente y el rastreador de incidencias.</p>
+    </div>
+    <div class="note">
+      <h3>Qué significan las etiquetas</h3>
+      <p><span class="chip ok">Activo</span> actualizado en los últimos 12 meses. <span class="chip hold">Estable</span> entre 1 y 4 años sin cambios, normalmente porque ya está terminado. <span class="chip old">Sin actualizar</span> más de 4 años — puede fallar en QGIS 3.44, pruébalo antes de depender de él.</p>
+    </div>
+    <div class="note">
+      <h3>Nada específico para Chile</h3>
+      <p>Revisé los 3.877 complementos: no existe ninguno para SERNAGEOMIN, DGA ni IDE Chile. Argentina y Perú tampoco tienen mucho. La vía práctica es cargar los servicios WMS/WFS oficiales a mano en <code>Capas → Añadir capa WMS/WMTS</code>, o buscarlos dentro de QuickMapServices, que sí indexa varios servicios sudamericanos.</p>
+    </div>
+    <div class="note">
+      <h3>Sobre las descargas</h3>
+      <p>El número es acumulado histórico, no usuarios activos, así que favorece a lo antiguo. Léelo junto a la fecha: 465 descargas en un plugin de 2026 puede ser mejor apuesta que 20.000 en uno abandonado en 2018.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var onlyActive = document.getElementById('onlyActive');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+  var total = rows.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function apply(){
+    var term = norm(q.value).trim();
+    var activeOnly = onlyActive.checked;
+    var shown = 0;
+
+    rows.forEach(function(row){
+      var hay = norm(row.getAttribute('data-k') + ' ' + row.textContent);
+      var matchText = !term || hay.indexOf(term) !== -1;
+      var matchActive = !activeOnly || row.getAttribute('data-active') === '1';
+      var show = matchText && matchActive;
+      row.hidden = !show;
+      if (show) shown++;
+    });
+
+    sections.forEach(function(sec){
+      var any = sec.querySelectorAll('.row:not([hidden])').length > 0;
+      sec.hidden = !any;
+    });
+
+    countEl.textContent = shown + ' de ' + total + ' visibles';
+    emptyEl.hidden = shown !== 0;
+  }
+
+  q.addEventListener('input', apply);
+  onlyActive.addEventListener('change', apply);
+})();
+</script>
+
+<button id="themeBtn" class="theme-btn" type="button" aria-label="Cambiar entre tema claro y oscuro">
+  <span id="themeIcon" aria-hidden="true">◐</span><span id="themeTxt">Tema</span>
+</button>
+<style>
+.theme-btn{
+  position:fixed; right:18px; bottom:18px; z-index:50;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:8px 13px; cursor:pointer;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--ink-mid); background:var(--surface);
+  border:1px solid var(--rule); border-radius:0;
+  box-shadow:0 2px 10px rgba(0,0,0,.10);
+}
+.theme-btn:hover{color:var(--accent-ink); border-color:var(--accent)}
+.theme-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media print{.theme-btn{display:none}}
+</style>
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn'),
+      icon=document.getElementById('themeIcon'),
+      txt=document.getElementById('themeTxt'),
+      root=document.documentElement, stored=null;
+  try{ stored=localStorage.getItem('kit-qgis-theme'); }catch(e){}
+  function paint(mode){
+    if(mode==='dark'||mode==='light'){ root.setAttribute('data-theme',mode); }
+    else{ root.removeAttribute('data-theme'); }
+    icon.textContent = mode==='dark' ? '\u25D1' : (mode==='light' ? '\u25D0' : '\u25D2');
+    txt.textContent  = mode==='dark' ? 'Oscuro' : (mode==='light' ? 'Claro' : 'Sistema');
+  }
+  paint(stored);
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var next = cur==='dark' ? 'light' : (cur==='light' ? null : 'dark');
+    paint(next);
+    try{ next ? localStorage.setItem('kit-qgis-theme',next)
+              : localStorage.removeItem('kit-qgis-theme'); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
